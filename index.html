@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090e20" />
+  <meta name="description" content="A little New Year experience made with memories, wishes and celebration." />
+  <title>Happy New Year 2027 ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Dancing+Script:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .hero-title, .finale-content h2, .celebration-line { font-family: 'Cinzel Decorative', cursive !important; }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><div class="stars"></div><div class="glow glow-one"></div><div class="glow glow-two"></div></div>
+  <header class="topbar">
+    <div class="brand">✦ <span>2027</span></div>
+    <div class="topbar-right">
+      <span id="page-indicator">01 / 06</span>
+      <button class="sound-toggle" id="sound-toggle" aria-label="Toggle sound" title="Sound on/off">♫ <span>Sound</span></button>
+    </div>
+  </header>
+
+  <main id="experience">
+    <!-- PAGE 1 -->
+    <section class="page active hero-page" data-page="0" aria-label="Welcome">
+      <div class="hero-content">
+        <p class="eyebrow reveal">A NEW CHAPTER BEGINS</p>
+        <h1 class="hero-title reveal">Happy New<br><em>Year</em> <span>2027</span></h1>
+        <p class="hero-subtitle reveal">A little journey through memories, wishes and everything beautiful ahead.</p>
+        <button class="primary-btn reveal" data-next>Let's begin <span>↗</span></button>
+      </div>
+      <div class="hero-orbit" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div>
+      <p class="bottom-note">MADE WITH A LITTLE EXTRA MAGIC</p>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="page" data-page="1" aria-label="2026 memories">
+      <div class="section-heading">
+        <p class="eyebrow">CHAPTER 01 · THE YEAR THAT WAS</p>
+        <h2>2026, <em>a year worth remembering.</em></h2>
+        <p>Four little snapshots from a year full of stories.</p>
+      </div>
+      <div class="memory-grid" id="memory-grid"></div>
+      <div class="page-actions"><button class="text-btn" data-prev>← Back</button><button class="primary-btn" data-next>Next: A few wishes <span>↗</span></button></div>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section class="page" data-page="2" aria-label="Five wishes">
+      <div class="section-heading">
+        <p class="eyebrow">CHAPTER 02 · LITTLE SURPRISES</p>
+        <h2>A few gifts, <em>just for you.</em></h2>
+        <p>I've got a few gifts for you. Tap each box to unwrap a little happiness.</p>
+      </div>
+      <div class="gift-grid" id="gift-grid"></div>
+      <p class="gift-progress" id="gift-progress">0 of 5 gifts opened</p>
+      <div class="final-wish hidden" id="final-wish">
+        <p>FIVE LITTLE GIFTS. COUNTLESS WISHES.</p>
+        <h3>May 2027 bring you everything your heart is wishing for. ✨</h3>
+      </div>
+      <div class="page-actions"><button class="text-btn" data-prev>← Back</button><button class="primary-btn" id="gift-next" disabled>Make a wish <span>↗</span></button></div>
+    </section>
+
+    <!-- PAGE 4 -->
+    <section class="page lantern-page" data-page="3" aria-label="Make a wish">
+      <div class="section-heading">
+        <p class="eyebrow">CHAPTER 03 · A MOMENT FOR YOU</p>
+        <h2>Make a <em>wish.</em></h2>
+        <p>Close your eyes. Think of something you truly wish for.</p>
+      </div>
+      <div class="lantern-stage">
+        <div class="lantern-instructions" id="lantern-instructions">Press and hold the lantern to light it</div>
+        <button class="lantern" id="lantern" aria-label="Press and hold to light the lantern">
+          <span class="lantern-cap"></span><span class="lantern-body"><i></i></span><span class="lantern-base"></span>
+        </button>
+        <div class="hold-meter"><span id="hold-fill"></span></div>
+        <p class="lantern-hint">KEEP HOLDING… THEN LET YOUR WISH GO</p>
+      </div>
+      <p class="lantern-message hidden" id="lantern-message">May the universe find its way to your wishes. ✨</p>
+      <div class="page-actions"><button class="text-btn" data-prev>← Back</button><button class="primary-btn" id="letter-next" disabled>Something from my heart <span>↗</span></button></div>
+    </section>
+
+    <!-- PAGE 5 -->
+    <section class="page letter-page" data-page="4" aria-label="A letter">
+      <div class="section-heading">
+        <p class="eyebrow">CHAPTER 04 · A LITTLE NOTE</p>
+        <h2>Something <em>from my heart.</em></h2>
+        <p>Some things are better said in a letter.</p>
+      </div>
+      <div class="envelope-wrap" id="envelope-wrap">
+        <div class="envelope" id="envelope">
+          <div class="envelope-back"></div>
+          <article class="letter-paper" id="letter-paper">
+            <p class="letter-date">A NOTE FOR THE NEW YEAR</p>
+            <h3>Dear Prachi,</h3>
+            <p id="letter-copy"></p>
+            <p class="signature"> with, <span>-ayush ♡</span></p>
+          </article>
+          <div class="envelope-front"></div><div class="envelope-flap"></div>
+        </div>
+        <button class="primary-btn" id="open-letter">Open your letter</button>
+      </div>
+      <div class="page-actions"><button class="text-btn" data-prev>← Back</button><button class="primary-btn" id="finale-next" disabled>One last surprise <span>↗</span></button></div>
+    </section>
+
+    <!-- PAGE 6 -->
+    <section class="page finale-page" data-page="5" aria-label="Fireworks finale">
+      <canvas id="fireworks" aria-hidden="true"></canvas>
+      <div class="finale-content">
+        <div class="firecracker-stage" id="rocket-stage">
+          <p class="firecracker-hint">READY FOR THE FINALE?</p>
+          <h2 id="rocket-header">Tap & hold the <em>rocket</em></h2>
+          <button class="rocket" id="rocket-trigger" aria-label="Tap and hold to launch rocket">
+            <span class="rocket-fuse"></span><span class="rocket-spark"></span>
+            <span class="rocket-fin rocket-fin-left"></span><span class="rocket-fin rocket-fin-right"></span>
+            <span class="rocket-body"><span class="rocket-window"></span></span>
+            <span class="rocket-nozzle"></span>
+          </button>
+          <div class="fuse-meter"><span id="fuse-fill"></span></div>
+          <p class="celebration-note">HOLD STEADY UNTIL IGNITION</p>
+        </div>
+        <div class="celebration hidden" id="celebration-wrap">
+          <h2 class="celebration-line">LET'S CELEBRATE</h2>
+          <h2 class="celebration-line">TOGETHER!</h2>
+          <p class="celebration-note" id="final-wish-text"></p>
+          <button class="primary-btn" id="replay" style="margin-top:20px">Relive the magic ↻</button>
+        </div>
+      </div>
+      <p class="bottom-note">HAPPY NEW YEAR · WITH LOVE</p>
+    </section>
+  </main>
+
+  <div id="letter-modal-root"></div>
+
+  <script src="js/content.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
